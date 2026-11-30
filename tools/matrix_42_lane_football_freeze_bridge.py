@@ -203,15 +203,16 @@ def main()->None:
     a=p.parse_args()
 
     source=_load(Path(a.source))
-    existing={str(x.get("observation_key") or "") for x in _read_jsonl(Path(a.ledger))}
+    inbox=Path(a.inbox)
+    ledger=Path(a.ledger)
+    existing={str(x.get("observation_key") or "")
+              for x in _read_jsonl(inbox)+_read_jsonl(ledger)}
     now=datetime.now(timezone.utc).replace(microsecond=0)
     rows,audit=build_rows(source,now_utc=now,existing_keys=existing)
 
-    inbox=Path(a.inbox); inbox.parent.mkdir(parents=True,exist_ok=True)
-    inbox.write_text(
-        "".join(json.dumps(x,sort_keys=True,ensure_ascii=False)+"\n" for x in rows),
-        encoding="utf-8",
-    )
+    # Shared among 30 football + 12 tennis lanes: NEVER truncate another producer's freezes.
+    from tools.matrix_shared_lane_inbox import append_preserving_lanes
+    audit["shared_inbox_preservation"]=append_preserving_lanes(inbox,ledger,rows)
     out=Path(a.audit_out); out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(audit,indent=2,sort_keys=True,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps({
