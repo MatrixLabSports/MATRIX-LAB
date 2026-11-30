@@ -13,7 +13,7 @@
     "corroborated",
     "sources_count"
   ],
-  "generated_at_utc": "2026-11-30T01:20:09+00:00",
+  "generated_at_utc": "2026-11-30T10:09:42+00:00",
   "historical_labeled_observations_not_prospective_holdout": true,
   "independently_pre_registered_prospective_holdout_complete": false,
   "missing_features_are_dropped_not_replaced": true,
@@ -90,17 +90,31 @@
       "status": "DEVELOPMENT_OR_HOLDOUT_INSUFFICIENT_FOR_RESEARCH"
     },
     {
-      "development_only_baseline_metrics": null,
-      "development_unique_matches": 24,
-      "historical_earliest_complete_quality_valid_matches": 29,
-      "holdout_metrics": null,
+      "development_only_baseline_metrics": {
+        "auc": 0.5,
+        "brier": 0.3184,
+        "ece_10_bins": 0.28,
+        "holdout_outcome_prevalence": 0.6,
+        "log_loss": 0.837926
+      },
+      "development_unique_matches": 25,
+      "fixed_research_model_sha256": "ecd16afa140d786c5c27c97d172605bf4a0f202e743dc67cc97d764fe94a137e",
+      "historical_earliest_complete_quality_valid_matches": 30,
+      "holdout_metrics": {
+        "auc": 0.666667,
+        "brier": 0.167918,
+        "ece_10_bins": 0.286589,
+        "holdout_outcome_prevalence": 0.6,
+        "log_loss": 0.484541
+      },
       "holdout_unique_matches": 5,
       "lane": "itf|men|clay",
       "probability_output_authorized": false,
       "production_p_live_authorized": false,
       "prospective_out_of_sample_certified": false,
-      "retrospective_grouped_research_training_executed": false,
-      "status": "INCOMPLETE_LIVE_FEATURES_LESS_THAN_ORIGINAL_GATE30"
+      "retrospective_grouped_research_training_executed": true,
+      "status": "HISTORICAL_GROUP_HELDOUT_RESEARCH_ONLY",
+      "untouched_holdout_unique_matches": 5
     },
     {
       "development_only_baseline_metrics": {
@@ -175,14 +189,14 @@
   "real_money": "BLOCKED",
   "rejected_research_matches_by_reason": {
     "CROSS_LANE_IDENTITY_QUARANTINED": 12,
-    "NOT_EXACTLY_ONE_VALID_FINAL_OUTCOME": 951,
-    "NO_COMPLETE_EARLY_LIVE_STATE": 315
+    "NOT_EXACTLY_ONE_VALID_FINAL_OUTCOME": 949,
+    "NO_COMPLETE_EARLY_LIVE_STATE": 316
   },
-  "retrospective_research_lanes_with_metrics": 4,
+  "retrospective_research_lanes_with_metrics": 5,
   "schema": "MATRIX_LIVE_TENNIS_HISTORICAL_GROUPED_RESEARCH_V1",
-  "source_cumulative_sha256": "f64a72a6ae6aa9ee9e5bc5b1b9e1a060302a1c1affdf0e0fa9f570f924d0842a",
+  "source_cumulative_sha256": "925e2c4344e105653d3985da3432a65ff5235299409b4c1cb95aa66407ac3bdd",
   "source_daily_ledgers_verified": 55,
-  "source_integrity_sha256": "518a60fae5626d43c1fbf2fb1fc8a0541854ace66274e80cbc044495ef43ec7e",
+  "source_integrity_sha256": "09a81687920682ab38205731e75b3b0fc779b4bfce715241efca8a46e8dfdd60",
   "source_quarantined_physical_match_count": 4,
   "source_research_clear_lanes": 7,
   "split_policy": "EXISTING_SHA256_MATRIX_LIVE_TENNIS_V0_1_MATCH_ID_FOLD_4_HOLDOUT",
