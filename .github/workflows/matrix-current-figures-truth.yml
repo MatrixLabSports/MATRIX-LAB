@@ -1,0 +1,58 @@
+name: MATRIX Current Figures Timestamped Truth Gate
+
+on:
+  push:
+    branches:
+      - repair/cor09-world-pipeline
+    paths:
+      - tools/matrix_current_figures_snapshot.py
+      - tests/test_matrix_current_figures_snapshot.py
+      - .github/workflows/matrix-current-figures-truth.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matrix-current-figures-truth
+  cancel-in-progress: false
+
+jobs:
+  truth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      REAL_MONEY: BLOCKED
+      AUTOMATIC_WAGERING: "false"
+      MATRIX_MODE: SHADOW
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q pytest
+      - name: Check that stale counters cannot claim to be current
+        run: PYTHONPATH=. python -m pytest -q tests/test_matrix_current_figures_snapshot.py
+      - name: Produce source timestamped, SHA-bound MATRIX count report
+        run: PYTHONPATH=. python -m tools.matrix_current_figures_snapshot
+      - name: Verify report does not promote stale snapshots
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("matrix-current-figures/MATRIX_TIMESTAMPED_CURRENT_FIGURES.json")
+          j=json.loads(p.read_text())
+          assert j["real_money"]=="BLOCKED"
+          assert j["telegram_signal_authorized_by_this_report"] is False
+          assert j["automatic_wagering"] is False
+          assert j["verified_current_figures_authorized"] == (j["status"]=="VERIFIED_CURRENT")
+          assert len(j["source_freshness"])==6
+          print("SIX_SOURCES_SHA_AND_TIMESTAMP_BOUND",j["status"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matrix-current-figures-timestamped-truth
+          path: matrix-current-figures/MATRIX_TIMESTAMPED_CURRENT_FIGURES.json
+          retention-days: 30
