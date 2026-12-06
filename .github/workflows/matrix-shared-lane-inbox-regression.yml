@@ -1,0 +1,79 @@
+name: MATRIX Shared 42-Lane Inbox Physical Regression
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - repair/cor09-world-pipeline
+    paths:
+      - tools/matrix_shared_lane_inbox.py
+      - tools/matrix_42_lane_football_freeze_bridge.py
+      - tests/test_matrix_shared_lane_inbox.py
+      - .github/workflows/matrix-shared-lane-inbox-regression.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matrix-shared-lane-inbox-regression
+  cancel-in-progress: false
+
+jobs:
+  certify-no-loss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      REAL_MONEY: BLOCKED
+      AUTO_BETTING: DISABLED
+      MATRIX_MODE: SHADOW
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q pytest
+      - name: Verify 42-lane, tennis and hybrid continuity regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$REAL_MONEY" = BLOCKED
+          test "$AUTO_BETTING" = DISABLED
+          PYTHONPATH=. python -m pytest -q \
+            tests/test_matrix_shared_lane_inbox.py \
+            tests/test_matrix_42_lane_football_freeze_bridge.py \
+            tests/test_matrix_42_lane_tennis_match_winner_bridge.py \
+            tests/test_matrix_42_lane_prospective_registry.py \
+            tests/test_matrix_hybrid_permanent_challenge_guard.py \
+            | tee matrix-shared-inbox-pytest.txt
+      - name: Persist tested SHA and evidence receipt
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,json,os
+          from datetime import datetime,timezone
+          from pathlib import Path
+          paths=['tools/matrix_shared_lane_inbox.py','tools/matrix_42_lane_football_freeze_bridge.py',
+                 'tests/test_matrix_shared_lane_inbox.py']
+          receipt={'schema':'MATRIX_SHARED_INBOX_NO_LOSS_TEST_RECEIPT_V1',
+                   'tested_sha':os.environ['GITHUB_SHA'],
+                   'observed_at_utc':datetime.now(timezone.utc).isoformat(),
+                   'tested_sources_sha256':{p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths},
+                   'pytest_output':Path('matrix-shared-inbox-pytest.txt').read_text(),
+                   'market_lanes_in_scope':42,
+                   'affected_sports':['football','tennis'],
+                   'hybrid_parameters_modified':False,
+                   'model_promotion_authorized':False,
+                   'telegram_signal_authorized':False,
+                   'automatic_wagering':False,
+                   'real_money':'BLOCKED'}
+          Path('matrix-shared-inbox-proof.json').write_text(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matrix-shared-inbox-physical-proof
+          path: |
+            matrix-shared-inbox-proof.json
+            matrix-shared-inbox-pytest.txt
+          retention-days: 30
