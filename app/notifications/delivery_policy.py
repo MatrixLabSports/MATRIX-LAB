@@ -47,6 +47,7 @@ def build_telegram_shadow_evidence(generated_at_utc: str) -> dict[str, Any]:
         "primary_channel": policy["primary_channel"],
         "telegram_mode": "SHADOW_ONLY",
         "telegram_signal_delivery_enabled": False,
+        "telegram_dispatch_skipped_before_credentials_or_network": True,
         "telegram_code_and_history_retained": True,
         "telegram_monitoring_and_audit_allowed": True,
         "messages_sent": 0,
