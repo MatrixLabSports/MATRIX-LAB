@@ -4,6 +4,7 @@ from typing import Any, Mapping
 
 import requests
 
+from app.notifications.delivery_policy import telegram_signal_delivery_enabled
 from app.notifications.telegram_pick_notifier import (
     TelegramDispatchResult,
     TelegramPickCard,
@@ -28,6 +29,8 @@ def send_pick(
     session: Any | None = None,
     timeout_seconds: float = 15.0,
 ) -> TelegramDispatchResult:
+    if not telegram_signal_delivery_enabled():
+        raise RuntimeError("MATRIX_TELEGRAM_SIGNAL_DELIVERY_DISABLED_CHATGPT_PRIMARY")
     token = _text(bot_token, "TELEGRAM_BOT_TOKEN")
     chat = _text(chat_id, "TELEGRAM_CHAT_ID")
     token.encode("ascii")
