@@ -1,0 +1,62 @@
+name: MATRIX ChatGPT primary delivery physical proof
+
+on:
+  push:
+    branches:
+      - repair/cor09-world-pipeline
+    paths:
+      - config/MATRIX_DELIVERY_CHANNEL_POLICY.json
+      - app/notifications/delivery_policy.py
+      - tests/test_matrix_chatgpt_delivery_policy.py
+      - tools/telegram_green_signal_alerts.py
+      - tools/telegram_pick_transport.py
+      - .github/workflows/matrix-chatgpt-delivery-physical-proof.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matrix-chatgpt-delivery-policy-proof
+  cancel-in-progress: false
+
+jobs:
+  policy-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REAL_MONEY: BLOCKED
+      AUTO_BETTING: DISABLED
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: repair/cor09-world-pipeline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependency
+        run: python -m pip install pytest requests pillow
+      - name: Enforce no real-money or automatic wagering
+        run: |
+          test "$REAL_MONEY" = "BLOCKED"
+          test "$AUTO_BETTING" = "DISABLED"
+      - name: Verify ChatGPT primary and Telegram shadow policy
+        run: PYTHONPATH=. python -m pytest -q tests/test_matrix_chatgpt_delivery_policy.py tests/test_telegram_pick_notifier.py
+      - name: Physically execute legacy supervisor in no-send shadow mode
+        run: |
+          set -euo pipefail
+          PYTHONPATH=. python -m tools.telegram_green_signal_alerts
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("evidence/notifications/telegram/MATRIX_TELEGRAM_CHANNEL_SHADOW_LAST.json")
+          j=json.loads(p.read_text(encoding="utf-8"))
+          assert j["status"] == "PASS_TELEGRAM_SIGNAL_DISPATCH_DISABLED"
+          assert j["messages_sent"] == 0
+          assert j["telegram_signal_delivery_enabled"] is False
+          assert j["signal_certification_changed"] is False
+          assert j["full_signal_pipeline_certified"] is False
+          assert j["real_money"] == "BLOCKED"
+          assert j["automatic_wagering"] is False
+          print(json.dumps(j, sort_keys=True))
+          PY
