@@ -7,6 +7,7 @@ import pytest
 
 from app.notifications.telegram_pick_notifier import (
     TelegramDispatchLedger,
+    TelegramDispatchResult,
     TelegramPickCard,
     format_pick_message,
 )
@@ -135,30 +136,22 @@ def test_pick_must_be_prematch():
         card(freeze_at_utc=START)
 
 
-def test_send_pick_uses_official_send_message_endpoint_without_logging_token():
+def test_send_pick_is_blocked_when_chatgpt_is_primary():
     session = FakeSession()
-    result = send_pick(
-        card(),
-        bot_token="123456:ABCDEF",
-        chat_id="-1001234567890",
-        session=session,
-    )
-    assert result.message_id == 77
-    assert result.chat_id == "-1001234567890"
-    assert result.pick_id == "pick-001"
-    assert len(result.message_sha256) == 64
-    assert len(session.calls) == 1
-    call = session.calls[0]
-    assert call["url"].endswith("/bot123456:ABCDEF/sendMessage")
-    assert call["json"]["chat_id"] == "-1001234567890"
-    assert call["json"]["protect_content"] is True
-    assert "MATRIX SHADOW" in call["json"]["text"]
+    with pytest.raises(RuntimeError, match="MATRIX_TELEGRAM_SIGNAL_DELIVERY_DISABLED_CHATGPT_PRIMARY"):
+        send_pick(
+            card(),
+            bot_token="123456:ABCDEF",
+            chat_id="-1001234567890",
+            session=session,
+        )
+    assert session.calls == []
 
 
 def test_dispatch_ledger_is_append_only_and_deduplicated(tmp_path: Path):
     session = FakeSession()
     c = card()
-    result = send_pick(c, bot_token="123456:ABCDEF", chat_id="1", session=session)
+    from hashlib import sha256\n    result = TelegramDispatchResult(\n        message_id=77,\n        chat_id="1",\n        pick_id=c.pick_id,\n        message_sha256=sha256(format_pick_message(c).encode("utf-8")).hexdigest(),\n    )
     ledger = TelegramDispatchLedger(tmp_path / "telegram.jsonl")
     row = ledger.append(c, result)
     assert row["pick_id"] == "pick-001"
