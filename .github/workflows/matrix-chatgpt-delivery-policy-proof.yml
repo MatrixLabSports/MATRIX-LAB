@@ -1,0 +1,44 @@
+name: MATRIX ChatGPT primary delivery policy proof
+
+on:
+  push:
+    branches:
+      - repair/cor09-world-pipeline
+    paths:
+      - config/MATRIX_DELIVERY_CHANNEL_POLICY.json
+      - app/notifications/delivery_policy.py
+      - tests/test_matrix_chatgpt_delivery_policy.py
+      - tools/telegram_green_signal_alerts.py
+      - tools/telegram_pick_transport.py
+      - .github/workflows/matrix-chatgpt-delivery-policy-proof.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matrix-chatgpt-delivery-policy-proof
+  cancel-in-progress: false
+
+jobs:
+  policy-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REAL_MONEY: BLOCKED
+      AUTO_BETTING: DISABLED
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: repair/cor09-world-pipeline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Enforce no real-money or automatic wagering
+        run: |
+          test "$REAL_MONEY" = "BLOCKED"
+          test "$AUTO_BETTING" = "DISABLED"
+      - name: Verify ChatGPT primary and Telegram shadow policy
+        run: PYTHONPATH=. python -m pytest -q tests/test_matrix_chatgpt_delivery_policy.py
