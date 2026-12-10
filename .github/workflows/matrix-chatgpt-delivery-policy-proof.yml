@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependency
-        run: python -m pip install pytest
+        run: python -m pip install pytest requests
       - name: Enforce no real-money or automatic wagering
         run: |
           test "$REAL_MONEY" = "BLOCKED"
