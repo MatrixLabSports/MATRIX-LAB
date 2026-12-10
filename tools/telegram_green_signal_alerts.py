@@ -15,6 +15,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from app.notifications.delivery_policy import build_telegram_shadow_evidence
+
 from app.research.football.correlated_exposure import (
     CorrelationLimits,
     ExposureRecord,
@@ -2500,6 +2502,32 @@ def build_blocker_recovery_audit(
     }
 
 def main() -> None:
+    # ChatGPT is the primary presentation channel. Keep this legacy supervisor
+    # available for audit history, but stop before any Telegram signal or update
+    # can be emitted. A malformed policy also fails closed.
+    try:
+        shadow_evidence = build_telegram_shadow_evidence(
+            datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        )
+    except Exception as exc:
+        print(json.dumps({
+            "schema": "MATRIX_TELEGRAM_CHANNEL_SHADOW_EVIDENCE_V1",
+            "status": "FAIL_CLOSED_DELIVERY_POLICY_INVALID",
+            "error_type": type(exc).__name__,
+            "messages_sent": 0,
+            "real_money": "BLOCKED",
+            "automatic_wagering": False,
+        }, sort_keys=True), flush=True)
+        return
+    shadow_path = Path("evidence/notifications/telegram/MATRIX_TELEGRAM_CHANNEL_SHADOW_LAST.json")
+    shadow_path.parent.mkdir(parents=True, exist_ok=True)
+    shadow_path.write_text(
+        json.dumps(shadow_evidence, indent=2, sort_keys=True, ensure_ascii=False) + "\\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(shadow_evidence, sort_keys=True), flush=True)
+    return
+
     # Offline preflight is deliberately before token checks, file writes and HTTP calls.
     # It is not a substitute for a complete supervisor run.
     if os.environ.get("MATRIX_SUPERVISOR_OFFLINE_PREFLIGHT", "").strip() == "1":
