@@ -20,9 +20,16 @@
       "live_rows": 12,
       "new_unique_states": 5,
       "singles_rows": 5
+    },
+    {
+      "captured_at_utc": "2026-12-22T17:58:12+00:00",
+      "cycle": 1,
+      "live_rows": 1,
+      "new_unique_states": 1,
+      "singles_rows": 1
     }
   ],
-  "generated_at_utc": "2026-12-22T15:49:15+00:00",
+  "generated_at_utc": "2026-12-22T17:58:12+00:00",
   "model_status": "RESEARCH_ONLY",
   "network_calls": [
     {
@@ -54,9 +61,19 @@
       "path": "/matches",
       "response_bytes": 24907,
       "response_sha256": "ed6b4c9670e812652db201d9f344fdd23eb4517a837bebebb54eca95122056a9"
+    },
+    {
+      "http_status": 200,
+      "params": {
+        "limit": 50,
+        "status": "live"
+      },
+      "path": "/matches",
+      "response_bytes": 2171,
+      "response_sha256": "4f13f144205ca82cd4fd7a39e58b6951f2f27040e8589a47f7497b127b8b7a23"
     }
   ],
-  "new_states_this_run": 5,
+  "new_states_this_run": 1,
   "observation_unit": "UNIQUE_MATCH_SEQUENCE_STATE",
   "operational_date_bogota": "2026-12-22",
   "protections": {
@@ -72,7 +89,7 @@
   "quota_guard": {
     "executed_cycles": 1,
     "per_day": 100,
-    "remaining_before_run": 62,
+    "remaining_before_run": 55,
     "requested_cycles": 1,
     "reserve_calls": 50,
     "reserve_not_bypassed": true,
@@ -891,11 +908,11 @@
       ],
       "gender": "men",
       "is_tiebreak": false,
-      "label_opened": false,
+      "label_opened": true,
       "match_id": 234534,
       "observed_age_seconds": 0,
       "origin": "observed",
-      "p1_match_win": null,
+      "p1_match_win": 0,
       "p1_name": "Fedor Sosedkin",
       "p1_ranking": 2293,
       "p2_name": "Rodion Chetverikov",
@@ -909,6 +926,7 @@
       "quality_state_valid": true,
       "ranking_advantage_p1": null,
       "response_sha256": "8cbcdf14afb63b9bbb194426f9558afa86e9ab0ada878870ae7f636a81d50904",
+      "result_version": 1,
       "round": "Qualifications",
       "round_code": "Q",
       "sequence": 37,
@@ -917,7 +935,7 @@
       "set_diff_p1": 0,
       "sets_p1": 0,
       "sets_p2": 0,
-      "settlement_status": "PENDING_FINAL",
+      "settlement_status": "FINAL_STANDARD",
       "sources_count": 3,
       "stale": false,
       "state_key": "live_tennis_api:234534:sequence:37",
@@ -940,11 +958,11 @@
       ],
       "gender": "men",
       "is_tiebreak": false,
-      "label_opened": false,
+      "label_opened": true,
       "match_id": 234537,
       "observed_age_seconds": 2,
       "origin": "observed",
-      "p1_match_win": null,
+      "p1_match_win": 1,
       "p1_name": "Daniil Stepanov",
       "p1_ranking": 2122,
       "p2_name": "Eneko Rios Perez",
@@ -958,6 +976,7 @@
       "quality_state_valid": true,
       "ranking_advantage_p1": null,
       "response_sha256": "8cbcdf14afb63b9bbb194426f9558afa86e9ab0ada878870ae7f636a81d50904",
+      "result_version": 1,
       "round": "Qualifications",
       "round_code": "Q",
       "sequence": 22,
@@ -966,7 +985,7 @@
       "set_diff_p1": 0,
       "sets_p1": 0,
       "sets_p2": 0,
-      "settlement_status": "PENDING_FINAL",
+      "settlement_status": "FINAL_STANDARD",
       "sources_count": 2,
       "stale": false,
       "state_key": "live_tennis_api:234537:sequence:22",
@@ -1306,11 +1325,71 @@
       "total_game_diff_p1": -1,
       "tour": "utr",
       "tournament": "UTR PTT Loughborough Women 01, 13-16 Playoff"
+    },
+    {
+      "age_seconds": 27,
+      "captured_at_utc": "2026-12-22T17:58:12+00:00",
+      "corroborated": true,
+      "current_set_game_diff_p1": 0,
+      "current_set_index_zero_based": 2,
+      "games_by_set_p1": [
+        1,
+        6,
+        2
+      ],
+      "games_by_set_p2": [
+        6,
+        3,
+        2
+      ],
+      "gender": "men",
+      "is_tiebreak": false,
+      "label_opened": false,
+      "match_id": 234650,
+      "metadata_reconciliation": {
+        "reconciled_at_utc": "2026-12-22T17:58:13+00:00",
+        "rule": "EXPLICIT_UTR_PTT_TOURNAMENT_LABEL",
+        "source_field": "tournament",
+        "source_value": "UTR PTT Loughborough Men 01, 13-16 Playoff",
+        "surface_imputed": false
+      },
+      "observed_age_seconds": 0,
+      "origin": "observed",
+      "p1_match_win": null,
+      "p1_name": "Naoto Tomizawa",
+      "p1_ranking": 1548,
+      "p2_name": "Freddy Blaydes",
+      "p2_ranking": 1785,
+      "point_diff_p1": 0,
+      "point_p1_code": 1,
+      "point_p1_raw": "15",
+      "point_p2_code": 1,
+      "point_p2_raw": "15",
+      "provider": "live_tennis_api",
+      "quality_state_valid": true,
+      "ranking_advantage_p1": 237,
+      "response_sha256": "4f13f144205ca82cd4fd7a39e58b6951f2f27040e8589a47f7497b127b8b7a23",
+      "round": "Semifinals",
+      "round_code": "SF",
+      "sequence": 119,
+      "server": 1,
+      "server_is_p1": true,
+      "set_diff_p1": 0,
+      "sets_p1": 1,
+      "sets_p2": 1,
+      "settlement_status": "PENDING_FINAL",
+      "sources_count": 2,
+      "stale": false,
+      "state_key": "live_tennis_api:234650:sequence:119",
+      "surface": null,
+      "total_game_diff_p1": -2,
+      "tour": "utr",
+      "tournament": "UTR PTT Loughborough Men 01, 13-16 Playoff"
     }
   ],
   "target_date_bogota": "2026-12-22",
   "timezone": "America/Bogota",
-  "total_executed_cycles_today": 3,
-  "unique_match_count": 23,
-  "unique_state_count": 23
+  "total_executed_cycles_today": 4,
+  "unique_match_count": 24,
+  "unique_state_count": 24
 }
