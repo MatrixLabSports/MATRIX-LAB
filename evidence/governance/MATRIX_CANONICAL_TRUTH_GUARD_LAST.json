@@ -1,7 +1,7 @@
 {
   "checks": {
     "football_current_settlement": {
-      "age_minutes": 57.0,
+      "age_minutes": 176.28,
       "canonical_path": "evidence/api_football/prospective_calibration/sync_last.json",
       "failures": [
         "CANONICAL_SOURCE_STALE"
@@ -18,7 +18,7 @@
       "status": "FAIL_CLOSED"
     },
     "football_tracker_structure": {
-      "age_minutes": 27.34,
+      "age_minutes": 146.61,
       "canonical_path": "evidence/api_football/governance/MATRIX_FOOTBALL_4000_CANONICAL_TRACKER_LAST.json",
       "failures": [],
       "max_age_minutes": 1440.0,
@@ -33,7 +33,7 @@
       "status": "PASS"
     },
     "live_tennis_cumulative": {
-      "age_minutes": 15.74,
+      "age_minutes": 18.2,
       "canonical_path": "evidence/live_tennis_lab/MATRIX_LIVE_TENNIS_CUMULATIVE_GATE_V1.json",
       "failures": [],
       "max_age_minutes": 30.0,
@@ -41,15 +41,13 @@
         "lanes.itf|women|hard.settled_quality_valid_unique_match_count": 339
       },
       "name": "live_tennis_cumulative",
-      "source_timestamp_utc": "2026-12-22T16:01:25+00:00",
+      "source_timestamp_utc": "2026-12-22T17:58:14+00:00",
       "status": "PASS"
     },
     "telegram_daily_bankroll": {
-      "age_minutes": 46.88,
+      "age_minutes": 1.48,
       "canonical_path": "evidence/notifications/telegram/MATRIX_TELEGRAM_DAILY_BANKROLL_CANONICAL_LAST.json",
-      "failures": [
-        "CANONICAL_SOURCE_STALE"
-      ],
+      "failures": [],
       "max_age_minutes": 30.0,
       "metrics": {
         "summary.current_bankroll_cop": 4859500,
@@ -57,13 +55,15 @@
         "summary.total_profit_cop": -140500
       },
       "name": "telegram_daily_bankroll",
-      "source_timestamp_utc": "2026-12-22T15:30:16.127999+00:00",
-      "status": "FAIL_CLOSED"
+      "source_timestamp_utc": "2026-12-22T18:14:57.276485+00:00",
+      "status": "PASS"
     },
     "tennis_three_blocks": {
-      "age_minutes": 1.47,
+      "age_minutes": 120.75,
       "canonical_path": "evidence/tennis/MATRIX_TENNIS_THREE_BLOCK_STAGNATION_AUDIT_LAST.json",
-      "failures": [],
+      "failures": [
+        "CANONICAL_SOURCE_STALE"
+      ],
       "max_age_minutes": 30.0,
       "metrics": {
         "blocks.clay.current_counter": 3,
@@ -72,7 +72,7 @@
       },
       "name": "tennis_three_blocks",
       "source_timestamp_utc": "2026-12-22T16:15:40.717646+00:00",
-      "status": "PASS"
+      "status": "FAIL_CLOSED"
     }
   },
   "failures": [
@@ -86,10 +86,10 @@
       "failures": [
         "CANONICAL_SOURCE_STALE"
       ],
-      "source": "telegram_daily_bankroll"
+      "source": "tennis_three_blocks"
     }
   ],
-  "generated_at_utc": "2026-12-22T16:17:09.176348+00:00",
+  "generated_at_utc": "2026-12-22T18:16:25.922247+00:00",
   "precedence": [
     "LATEST_PHYSICAL_EVIDENCE",
     "HANDOFF",
