@@ -34,9 +34,16 @@
       "live_rows": 0,
       "new_unique_states": 0,
       "singles_rows": 0
+    },
+    {
+      "captured_at_utc": "2026-12-25T23:54:34+00:00",
+      "cycle": 1,
+      "live_rows": 0,
+      "new_unique_states": 0,
+      "singles_rows": 0
     }
   ],
-  "generated_at_utc": "2026-12-25T23:25:39+00:00",
+  "generated_at_utc": "2026-12-25T23:54:34+00:00",
   "model_status": "RESEARCH_ONLY",
   "network_calls": [
     {
@@ -88,6 +95,16 @@
       "path": "/matches",
       "response_bytes": 80,
       "response_sha256": "186d50abef4e63faeb70ba4ef5e81cd836250e32228eba77754c0cd359abfa07"
+    },
+    {
+      "http_status": 200,
+      "params": {
+        "limit": 50,
+        "status": "live"
+      },
+      "path": "/matches",
+      "response_bytes": 80,
+      "response_sha256": "186d50abef4e63faeb70ba4ef5e81cd836250e32228eba77754c0cd359abfa07"
     }
   ],
   "new_states_this_run": 0,
@@ -106,7 +123,7 @@
   "quota_guard": {
     "executed_cycles": 1,
     "per_day": 100,
-    "remaining_before_run": 100,
+    "remaining_before_run": 90,
     "requested_cycles": 1,
     "reserve_calls": 50,
     "reserve_not_bypassed": true,
@@ -634,11 +651,11 @@
       ],
       "gender": "women",
       "is_tiebreak": false,
-      "label_opened": false,
+      "label_opened": true,
       "match_id": 234876,
       "observed_age_seconds": 0,
       "origin": "observed",
-      "p1_match_win": null,
+      "p1_match_win": 1,
       "p1_name": "Gala Ivanovic",
       "p1_ranking": 919,
       "p2_name": "Georgina Hays",
@@ -652,6 +669,7 @@
       "quality_state_valid": true,
       "ranking_advantage_p1": 311,
       "response_sha256": "4b98aed14c5b68240424c409c5232ee8de4feb26ed1761051eb18ca30a256da7",
+      "result_version": 1,
       "round": "W15 Monastir 37 - Quarter-finals",
       "round_code": "QF",
       "sequence": 18,
@@ -660,7 +678,7 @@
       "set_diff_p1": 0,
       "sets_p1": 0,
       "sets_p2": 0,
-      "settlement_status": "PENDING_FINAL",
+      "settlement_status": "FINAL_STANDARD",
       "sources_count": 2,
       "stale": false,
       "state_key": "live_tennis_api:234876:sequence:18",
@@ -733,11 +751,11 @@
       ],
       "gender": "women",
       "is_tiebreak": false,
-      "label_opened": false,
+      "label_opened": true,
       "match_id": 234879,
       "observed_age_seconds": 1,
       "origin": "observed",
-      "p1_match_win": null,
+      "p1_match_win": 0,
       "p1_name": "Jasmine Paolini",
       "p1_ranking": 35,
       "p2_name": "Iga Swiatek",
@@ -751,6 +769,7 @@
       "quality_state_valid": true,
       "ranking_advantage_p1": -26,
       "response_sha256": "4b98aed14c5b68240424c409c5232ee8de4feb26ed1761051eb18ca30a256da7",
+      "result_version": 1,
       "round": "The Six - Quarter-finals",
       "round_code": "QF",
       "sequence": 49,
@@ -759,7 +778,7 @@
       "set_diff_p1": 0,
       "sets_p1": 0,
       "sets_p2": 0,
-      "settlement_status": "PENDING_FINAL",
+      "settlement_status": "FINAL_STANDARD",
       "sources_count": 2,
       "stale": false,
       "state_key": "live_tennis_api:234879:sequence:49",
@@ -1155,7 +1174,7 @@
   ],
   "target_date_bogota": "2026-12-25",
   "timezone": "America/Bogota",
-  "total_executed_cycles_today": 5,
+  "total_executed_cycles_today": 6,
   "unique_match_count": 20,
   "unique_state_count": 20
 }
