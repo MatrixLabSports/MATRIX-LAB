@@ -1,0 +1,32 @@
+{
+  "schema": "MATRIX_DELIVERY_CHANNEL_POLICY_V1",
+  "primary_channel": "CHATGPT_CONVERSATION",
+  "chatgpt": {
+    "mode": "PRIMARY_PRESENTATION",
+    "delivery_type": "USER_INITIATED_CONVERSATION",
+    "proactive_push_from_chat_alone": false,
+    "requires_separately_verified_scheduler_for_proactive_alerts": true
+  },
+  "telegram": {
+    "mode": "SHADOW_ONLY",
+    "signal_delivery_enabled": false,
+    "retain_code_and_historical_evidence": true,
+    "allow_monitoring_and_audit_evidence": true
+  },
+  "signal_governance": {
+    "real_money": "BLOCKED",
+    "automatic_wagering": false,
+    "p_matrix_must_preexist_before_odds": true,
+    "odds_must_be_strictly_greater_than": 1.5,
+    "expected_value_must_be_positive": true,
+    "prematch_freeze_required": true,
+    "no_backfill_after_kickoff": true,
+    "missing_values_are_not_zero": true,
+    "uncertified_candidates_must_not_be_presented_as_signals": true
+  },
+  "scope": {
+    "football_markets": 30,
+    "tennis_markets": 12,
+    "tennis_blocks": ["HARD", "CLAY", "LIVE"]
+  }
+}
