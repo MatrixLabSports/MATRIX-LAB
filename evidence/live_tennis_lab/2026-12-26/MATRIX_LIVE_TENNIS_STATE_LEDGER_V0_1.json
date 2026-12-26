@@ -20,9 +20,16 @@
       "live_rows": 5,
       "new_unique_states": 4,
       "singles_rows": 4
+    },
+    {
+      "captured_at_utc": "2026-12-26T15:41:09+00:00",
+      "cycle": 1,
+      "live_rows": 0,
+      "new_unique_states": 0,
+      "singles_rows": 0
     }
   ],
-  "generated_at_utc": "2026-12-26T12:52:35+00:00",
+  "generated_at_utc": "2026-12-26T15:41:09+00:00",
   "model_status": "RESEARCH_ONLY",
   "network_calls": [
     {
@@ -54,9 +61,19 @@
       "path": "/matches",
       "response_bytes": 10368,
       "response_sha256": "29e044896bf80b2a14d97d9811cd4c32777740c5ec928b9ad5327e4146853be0"
+    },
+    {
+      "http_status": 200,
+      "params": {
+        "limit": 50,
+        "status": "live"
+      },
+      "path": "/matches",
+      "response_bytes": 80,
+      "response_sha256": "186d50abef4e63faeb70ba4ef5e81cd836250e32228eba77754c0cd359abfa07"
     }
   ],
-  "new_states_this_run": 4,
+  "new_states_this_run": 0,
   "observation_unit": "UNIQUE_MATCH_SEQUENCE_STATE",
   "operational_date_bogota": "2026-12-26",
   "protections": {
@@ -72,7 +89,7 @@
   "quota_guard": {
     "executed_cycles": 1,
     "per_day": 100,
-    "remaining_before_run": 64,
+    "remaining_before_run": 55,
     "requested_cycles": 1,
     "reserve_calls": 50,
     "reserve_not_bypassed": true,
@@ -416,11 +433,11 @@
       ],
       "gender": "men",
       "is_tiebreak": false,
-      "label_opened": false,
+      "label_opened": true,
       "match_id": 235000,
       "observed_age_seconds": 6,
       "origin": "observed",
-      "p1_match_win": null,
+      "p1_match_win": 1,
       "p1_name": "Filip Cristian Jianu",
       "p1_ranking": 316,
       "p2_name": "Dmitry Popko",
@@ -434,6 +451,7 @@
       "quality_state_valid": true,
       "ranking_advantage_p1": 137,
       "response_sha256": "29e044896bf80b2a14d97d9811cd4c32777740c5ec928b9ad5327e4146853be0",
+      "result_version": 1,
       "round": "M15 Antalya 13 - Semi-finals",
       "round_code": "SF",
       "sequence": 127,
@@ -442,7 +460,7 @@
       "set_diff_p1": 1,
       "sets_p1": 1,
       "sets_p2": 0,
-      "settlement_status": "PENDING_FINAL",
+      "settlement_status": "FINAL_STANDARD",
       "sources_count": 1,
       "stale": false,
       "state_key": "live_tennis_api:235000:sequence:127",
@@ -467,11 +485,11 @@
       ],
       "gender": "women",
       "is_tiebreak": false,
-      "label_opened": false,
+      "label_opened": true,
       "match_id": 235005,
       "observed_age_seconds": 20,
       "origin": "observed",
-      "p1_match_win": null,
+      "p1_match_win": 1,
       "p1_name": "Sara Victoria Balan",
       "p1_ranking": 739,
       "p2_name": "Ilay Yoruk",
@@ -485,6 +503,7 @@
       "quality_state_valid": true,
       "ranking_advantage_p1": -27,
       "response_sha256": "29e044896bf80b2a14d97d9811cd4c32777740c5ec928b9ad5327e4146853be0",
+      "result_version": 1,
       "round": "W15 Antalya 13 - Semi-finals",
       "round_code": "SF",
       "sequence": 122,
@@ -493,7 +512,7 @@
       "set_diff_p1": -1,
       "sets_p1": 0,
       "sets_p2": 1,
-      "settlement_status": "PENDING_FINAL",
+      "settlement_status": "FINAL_STANDARD",
       "sources_count": 3,
       "stale": false,
       "state_key": "live_tennis_api:235005:sequence:122",
@@ -607,7 +626,7 @@
   ],
   "target_date_bogota": "2026-12-26",
   "timezone": "America/Bogota",
-  "total_executed_cycles_today": 3,
+  "total_executed_cycles_today": 4,
   "unique_match_count": 9,
   "unique_state_count": 10
 }
