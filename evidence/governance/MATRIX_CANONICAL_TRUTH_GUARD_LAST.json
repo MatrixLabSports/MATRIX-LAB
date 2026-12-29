@@ -1,7 +1,7 @@
 {
   "checks": {
     "football_current_settlement": {
-      "age_minutes": 39.09,
+      "age_minutes": 63.16,
       "canonical_path": "evidence/api_football/prospective_calibration/sync_last.json",
       "failures": [
         "CANONICAL_SOURCE_STALE"
@@ -18,7 +18,7 @@
       "status": "FAIL_CLOSED"
     },
     "football_tracker_structure": {
-      "age_minutes": 2.28,
+      "age_minutes": 26.35,
       "canonical_path": "evidence/api_football/governance/MATRIX_FOOTBALL_4000_CANONICAL_TRACKER_LAST.json",
       "failures": [],
       "max_age_minutes": 1440.0,
@@ -33,7 +33,7 @@
       "status": "PASS"
     },
     "live_tennis_cumulative": {
-      "age_minutes": 210.32,
+      "age_minutes": 234.4,
       "canonical_path": "evidence/live_tennis_lab/MATRIX_LIVE_TENNIS_CUMULATIVE_GATE_V1.json",
       "failures": [
         "CANONICAL_SOURCE_STALE"
@@ -47,7 +47,7 @@
       "status": "FAIL_CLOSED"
     },
     "telegram_daily_bankroll": {
-      "age_minutes": 2.98,
+      "age_minutes": 27.05,
       "canonical_path": "evidence/notifications/telegram/MATRIX_TELEGRAM_DAILY_BANKROLL_CANONICAL_LAST.json",
       "failures": [],
       "max_age_minutes": 30.0,
@@ -61,11 +61,9 @@
       "status": "PASS"
     },
     "tennis_three_blocks": {
-      "age_minutes": 392.95,
+      "age_minutes": 1.24,
       "canonical_path": "evidence/tennis/MATRIX_TENNIS_THREE_BLOCK_STAGNATION_AUDIT_LAST.json",
-      "failures": [
-        "CANONICAL_SOURCE_STALE"
-      ],
+      "failures": [],
       "max_age_minutes": 30.0,
       "metrics": {
         "blocks.clay.current_counter": 3,
@@ -73,8 +71,8 @@
         "blocks.live.current_counter": 364
       },
       "name": "tennis_three_blocks",
-      "source_timestamp_utc": "2026-12-29T01:17:04.665367+00:00",
-      "status": "FAIL_CLOSED"
+      "source_timestamp_utc": "2026-12-29T08:12:51.649260+00:00",
+      "status": "PASS"
     }
   },
   "failures": [
@@ -88,16 +86,10 @@
       "failures": [
         "CANONICAL_SOURCE_STALE"
       ],
-      "source": "tennis_three_blocks"
-    },
-    {
-      "failures": [
-        "CANONICAL_SOURCE_STALE"
-      ],
       "source": "live_tennis_cumulative"
     }
   ],
-  "generated_at_utc": "2026-12-29T07:50:01.391810+00:00",
+  "generated_at_utc": "2026-12-29T08:14:05.859421+00:00",
   "precedence": [
     "LATEST_PHYSICAL_EVIDENCE",
     "HANDOFF",
@@ -115,7 +107,7 @@
   },
   "schema": "MATRIX_CANONICAL_TRUTH_GUARD_V1",
   "summary": {
-    "failed_sources": 3,
+    "failed_sources": 2,
     "registered_sources": 5,
     "status": "FAIL_CLOSED"
   }
