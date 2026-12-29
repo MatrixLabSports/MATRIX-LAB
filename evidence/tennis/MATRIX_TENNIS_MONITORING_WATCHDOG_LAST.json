@@ -1,7 +1,7 @@
 {
   "checks": {
     "clay": {
-      "age_minutes": 79208.22,
+      "age_minutes": 79377.92,
       "latest_conclusion": "failure",
       "latest_run_id": 41811100217,
       "latest_status": "completed",
@@ -10,37 +10,29 @@
       "workflow": "tennis-clay-daily-prospective.yml"
     },
     "hard": {
-      "age_minutes": 346.2,
-      "latest_conclusion": "failure",
-      "latest_run_id": 52447947924,
-      "latest_status": "completed",
-      "reason": "LATEST_RUN_STALE",
-      "status": "FAIL",
+      "age_minutes": 0.62,
+      "latest_conclusion": null,
+      "latest_event": "schedule",
+      "latest_run_id": 52525215669,
+      "latest_status": "in_progress",
+      "reason": "RECENT_RUN_PRESENT",
+      "status": "PASS",
       "workflow": "tennis-hard-governed-day-resolution.yml"
     },
     "live": {
-      "age_minutes": 348.38,
+      "age_minutes": 2.17,
       "latest_conclusion": "success",
-      "latest_run_id": 52447664482,
+      "latest_event": "schedule",
+      "latest_run_id": 52524961494,
       "latest_status": "completed",
-      "reason": "LATEST_RUN_STALE",
-      "status": "FAIL",
+      "reason": "RECENT_RUN_PRESENT",
+      "status": "PASS",
       "workflow": "live-tennis-cumulative-gate-reconcile.yml"
     }
   },
   "failures": [
     {
-      "age_minutes": 346.2,
-      "lane": "hard",
-      "latest_conclusion": "failure",
-      "latest_run_id": 52447947924,
-      "latest_status": "completed",
-      "reason": "LATEST_RUN_STALE",
-      "status": "FAIL",
-      "workflow": "tennis-hard-governed-day-resolution.yml"
-    },
-    {
-      "age_minutes": 79208.22,
+      "age_minutes": 79377.92,
       "lane": "clay",
       "latest_conclusion": "failure",
       "latest_run_id": 41811100217,
@@ -48,19 +40,9 @@
       "reason": "LATEST_RUN_STALE",
       "status": "FAIL",
       "workflow": "tennis-clay-daily-prospective.yml"
-    },
-    {
-      "age_minutes": 348.38,
-      "lane": "live",
-      "latest_conclusion": "success",
-      "latest_run_id": 52447664482,
-      "latest_status": "completed",
-      "reason": "LATEST_RUN_STALE",
-      "status": "FAIL",
-      "workflow": "live-tennis-cumulative-gate-reconcile.yml"
     }
   ],
-  "generated_at_utc": "2026-12-29T10:06:54.091904+00:00",
+  "generated_at_utc": "2026-12-29T12:56:36.422538+00:00",
   "policy": {
     "default_branch_scheduler_required": true,
     "expected_cadence_minutes": 15,
@@ -69,7 +51,7 @@
   },
   "schema": "MATRIX_TENNIS_MONITORING_WATCHDOG_V1",
   "summary": {
-    "failures": 3,
+    "failures": 1,
     "lanes_checked": 3,
     "status": "FAIL_CLOSED"
   }
