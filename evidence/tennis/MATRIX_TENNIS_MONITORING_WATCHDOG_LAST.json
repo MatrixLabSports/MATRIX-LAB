@@ -1,7 +1,7 @@
 {
   "checks": {
     "clay": {
-      "age_minutes": 84181.93,
+      "age_minutes": 84228.32,
       "latest_conclusion": "failure",
       "latest_run_id": 41811100217,
       "latest_status": "completed",
@@ -10,7 +10,7 @@
       "workflow": "tennis-clay-daily-prospective.yml"
     },
     "hard": {
-      "age_minutes": 65.75,
+      "age_minutes": 112.13,
       "latest_conclusion": "failure",
       "latest_run_id": 53191088824,
       "latest_status": "completed",
@@ -19,19 +19,18 @@
       "workflow": "tennis-hard-governed-day-resolution.yml"
     },
     "live": {
-      "age_minutes": 2.28,
+      "age_minutes": 48.67,
       "latest_conclusion": "success",
-      "latest_event": "schedule",
       "latest_run_id": 53198691290,
       "latest_status": "completed",
-      "reason": "RECENT_RUN_PRESENT",
-      "status": "PASS",
+      "reason": "LATEST_RUN_STALE",
+      "status": "FAIL",
       "workflow": "live-tennis-cumulative-gate-reconcile.yml"
     }
   },
   "failures": [
     {
-      "age_minutes": 65.75,
+      "age_minutes": 112.13,
       "lane": "hard",
       "latest_conclusion": "failure",
       "latest_run_id": 53191088824,
@@ -41,7 +40,7 @@
       "workflow": "tennis-hard-governed-day-resolution.yml"
     },
     {
-      "age_minutes": 84181.93,
+      "age_minutes": 84228.32,
       "lane": "clay",
       "latest_conclusion": "failure",
       "latest_run_id": 41811100217,
@@ -49,9 +48,19 @@
       "reason": "LATEST_RUN_STALE",
       "status": "FAIL",
       "workflow": "tennis-clay-daily-prospective.yml"
+    },
+    {
+      "age_minutes": 48.67,
+      "lane": "live",
+      "latest_conclusion": "success",
+      "latest_run_id": 53198691290,
+      "latest_status": "completed",
+      "reason": "LATEST_RUN_STALE",
+      "status": "FAIL",
+      "workflow": "live-tennis-cumulative-gate-reconcile.yml"
     }
   ],
-  "generated_at_utc": "2027-01-01T21:00:36.760071+00:00",
+  "generated_at_utc": "2027-01-01T21:46:59.970984+00:00",
   "policy": {
     "default_branch_scheduler_required": true,
     "expected_cadence_minutes": 15,
@@ -60,7 +69,7 @@
   },
   "schema": "MATRIX_TENNIS_MONITORING_WATCHDOG_V1",
   "summary": {
-    "failures": 2,
+    "failures": 3,
     "lanes_checked": 3,
     "status": "FAIL_CLOSED"
   }
