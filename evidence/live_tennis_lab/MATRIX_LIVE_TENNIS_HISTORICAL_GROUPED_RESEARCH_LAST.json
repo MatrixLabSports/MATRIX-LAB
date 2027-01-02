@@ -13,7 +13,7 @@
     "corroborated",
     "sources_count"
   ],
-  "generated_at_utc": "2027-01-02T09:05:07+00:00",
+  "generated_at_utc": "2027-01-02T11:47:02+00:00",
   "historical_labeled_observations_not_prospective_holdout": true,
   "independently_pre_registered_prospective_holdout_complete": false,
   "missing_features_are_dropped_not_replaced": true,
@@ -119,20 +119,20 @@
     {
       "development_only_baseline_metrics": {
         "auc": 0.5,
-        "brier": 0.305958,
-        "ece_10_bins": 0.247104,
+        "brier": 0.30587,
+        "ece_10_bins": 0.246925,
         "holdout_outcome_prevalence": 0.428571,
-        "log_loss": 0.811453
+        "log_loss": 0.811251
       },
-      "development_unique_matches": 148,
-      "fixed_research_model_sha256": "0c51711d5bf6e15603bbae5d5ada17d75c3f83683c64b0ed77fa2b98fc84346e",
-      "historical_earliest_complete_quality_valid_matches": 183,
+      "development_unique_matches": 151,
+      "fixed_research_model_sha256": "c507d2a6d13ea0b9f6ec84d5a66bcfc53a0dec18bfd96923764e95444b6eed08",
+      "historical_earliest_complete_quality_valid_matches": 186,
       "holdout_metrics": {
-        "auc": 0.823333,
-        "brier": 0.218069,
-        "ece_10_bins": 0.248283,
+        "auc": 0.82,
+        "brier": 0.219076,
+        "ece_10_bins": 0.247825,
         "holdout_outcome_prevalence": 0.428571,
-        "log_loss": 0.627441
+        "log_loss": 0.632588
       },
       "holdout_unique_matches": 35,
       "lane": "itf|men|hard",
@@ -173,29 +173,42 @@
     {
       "development_only_baseline_metrics": {
         "auc": 0.5,
-        "brier": 0.242175,
-        "ece_10_bins": 0.020961,
-        "holdout_outcome_prevalence": 0.590909,
-        "log_loss": 0.677426
+        "brier": 0.240903,
+        "ece_10_bins": 0.030052,
+        "holdout_outcome_prevalence": 0.6,
+        "log_loss": 0.674866
       },
       "development_unique_matches": 193,
       "fixed_research_model_sha256": "e1cbb9134a4d845cf2941cc1f3214c704fcd12b9dbac0498568bcea4e33cfe6f",
-      "historical_earliest_complete_quality_valid_matches": 237,
+      "historical_earliest_complete_quality_valid_matches": 238,
       "holdout_metrics": {
-        "auc": 0.794872,
-        "brier": 0.179196,
-        "ece_10_bins": 0.066776,
-        "holdout_outcome_prevalence": 0.590909,
-        "log_loss": 0.522542
+        "auc": 0.790123,
+        "brier": 0.180139,
+        "ece_10_bins": 0.075754,
+        "holdout_outcome_prevalence": 0.6,
+        "log_loss": 0.525072
       },
-      "holdout_unique_matches": 44,
+      "holdout_unique_matches": 45,
       "lane": "itf|women|hard",
       "probability_output_authorized": false,
       "production_p_live_authorized": false,
       "prospective_out_of_sample_certified": false,
       "retrospective_grouped_research_training_executed": true,
       "status": "HISTORICAL_GROUP_HELDOUT_RESEARCH_ONLY",
-      "untouched_holdout_unique_matches": 44
+      "untouched_holdout_unique_matches": 45
+    },
+    {
+      "development_only_baseline_metrics": null,
+      "development_unique_matches": 18,
+      "historical_earliest_complete_quality_valid_matches": 27,
+      "holdout_metrics": null,
+      "holdout_unique_matches": 9,
+      "lane": "wta|women|hard",
+      "probability_output_authorized": false,
+      "production_p_live_authorized": false,
+      "prospective_out_of_sample_certified": false,
+      "retrospective_grouped_research_training_executed": false,
+      "status": "INCOMPLETE_LIVE_FEATURES_LESS_THAN_ORIGINAL_GATE30"
     }
   ],
   "production_p_live_authorized": false,
@@ -203,16 +216,16 @@
   "real_money": "BLOCKED",
   "rejected_research_matches_by_reason": {
     "CROSS_LANE_IDENTITY_QUARANTINED": 12,
-    "NOT_EXACTLY_ONE_VALID_FINAL_OUTCOME": 1313,
-    "NO_COMPLETE_EARLY_LIVE_STATE": 554
+    "NOT_EXACTLY_ONE_VALID_FINAL_OUTCOME": 1322,
+    "NO_COMPLETE_EARLY_LIVE_STATE": 559
   },
   "retrospective_research_lanes_with_metrics": 6,
   "schema": "MATRIX_LIVE_TENNIS_HISTORICAL_GROUPED_RESEARCH_V1",
-  "source_cumulative_sha256": "dc05cd1357ecacc7be34d9aa14b376598650c4bce3fc609b60818f00fd4de5c5",
+  "source_cumulative_sha256": "55cc064b883d37ee8acdc4016f46e985de059593255fab8f26e32c1e5fece17a",
   "source_daily_ledgers_verified": 89,
-  "source_integrity_sha256": "707ec647f04f775b557b366b4411864377dc1d9da320c7b43e841ce1f7c6b21b",
+  "source_integrity_sha256": "6fd17a70d4b7199eaf0823c2556539e87bfed4bf2909fc5d4c6296874e740c77",
   "source_quarantined_physical_match_count": 4,
-  "source_research_clear_lanes": 7,
+  "source_research_clear_lanes": 8,
   "split_policy": "EXISTING_SHA256_MATRIX_LIVE_TENNIS_V0_1_MATCH_ID_FOLD_4_HOLDOUT",
   "status": "HISTORICAL_RESEARCH_ONLY_NOT_PROSPECTIVE_CERTIFICATION",
   "telegram_signal_authorized": false
